@@ -1,0 +1,13 @@
+name: Contract checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: node test.mjs
+      - run: node lab.mjs sample worker | node lab.mjs check -
